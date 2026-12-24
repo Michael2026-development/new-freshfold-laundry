@@ -1,0 +1,20 @@
+{
+  "name": "freshfold-laundry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freshfold Laundry \u2014 animated marketing site built with semantic HTML, modular CSS and GSAP/ScrollTrigger/Lenis.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs dist"
+  },
+  "keywords": [
+    "laundry",
+    "gsap",
+    "scrolltrigger",
+    "lenis",
+    "landing-page"
+  ],
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,77 @@
+/* Freshfold Laundry — Motion-gated transitions, keyframes and reveals */
+/* ---- extra motion: everything below only applies while html has .motion ---- */
+/* theme change opens as a circle from the theme button */
+html.motion::view-transition-old(root),html.motion::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* masked heading lines keep room for descenders */
+.ln-mask{padding-bottom:.16em;margin-bottom:-.16em}
+/* hero intro: photos wipe up, chips pop, the vectors sketch themselves */
+.motion .side__in{animation:bob var(--d,5s) ease-in-out infinite alternate,side-in 1.2s var(--ease) var(--in,.35s) backwards}
+.motion .side--l2,.motion .side--r2{--in:.5s}
+@keyframes side-in{from{clip-path:inset(110% -10% -10% -10%);scale:1.15}to{clip-path:inset(-10%);scale:1}}
+.motion .chip__in{animation:bob var(--d,4.2s) ease-in-out infinite alternate,chip-in .9s var(--soft) var(--in,1s) backwards}
+.motion .chip--c{--in:1.12s}
+@keyframes chip-in{from{opacity:0;scale:.5}}
+.motion .fx-o{stroke-dasharray:1;animation:fx-draw 1.5s var(--ease) .3s backwards}
+@keyframes fx-draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
+.motion .fx-tooth svg>:not(.fx-o,.fx-eyes),.motion .fx-brush svg>:not(.fx-o,.fx-paste){animation:fx-fill .7s ease 1s backwards}
+.motion .fx-eyes{animation:fx-fill .5s ease 1.2s backwards,blink 5.5s infinite}
+.motion .fx-paste{animation:fx-paste .8s var(--soft) 1.4s backwards,squish 3s ease-in-out 2.2s infinite}
+@keyframes fx-fill{from{opacity:0}}
+@keyframes fx-paste{from{opacity:0;transform:scale(.2,0)}}
+/* stars thrown from a point (mascot click, stain clean, booking ready) */
+.burst{position:fixed;z-index:80;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none}
+.compare .burst{position:absolute;color:#fff}
+/* statement: a tube squeezes a line of soap suds across the page */
+.paste{display:none}
+.motion .paste{display:block;position:relative;left:50%;width:max(100%,980px);margin:clamp(56px,6.4vw,104px) 0 calc(var(--sec)*-.55);translate:-50% 0;pointer-events:none}
+.paste svg{display:block;width:100%;overflow:visible}
+.paste__l{fill:none;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1}
+.paste__o{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.paste__label{font:800 15px/1 var(--font);letter-spacing:-.03em;fill:var(--on-teal)}
+/* the walking shirt and the surfing shirt: full-bleed drawings that travel right to left */
+.band{display:none}
+.motion .band{display:block;position:relative;left:50%;width:max(100%,980px);translate:-50% 0;margin:clamp(44px,5vw,80px) 0 calc(var(--sec)*-.3);pointer-events:none}
+.band svg{display:block;width:100%;overflow:visible}
+@media (max-width:760px){.motion .band,.motion .paste{width:max(100%,680px);left:50%;translate:-50% 0}}
+.bubble{fill:#fff;stroke:var(--ink);stroke-width:2}
+/* badges hang from a ribbon of soap cord, drawn in the suds colours */
+.rope{display:none}
+@media (min-width:901px){.motion .rope{display:block;position:absolute;left:0;width:100%;height:0;z-index:1;pointer-events:none}}
+.rope svg{position:absolute;left:0;top:0;width:100%;height:10px;overflow:visible}
+/* treatments: photos drift inside their cards while the track moves */
+@media (min-width:900px){.motion .tcard__media img{width:118%;max-width:none;margin-left:-9%;translate:var(--px,0) 0}}
+/* counters roll to the next number */
+.roll{display:inline-grid}
+.roll>*{grid-area:1/1}
+.roll__o{animation:roll-o .5s var(--ease) both}.roll__n{animation:roll-n .6s var(--ease) both}
+@keyframes roll-o{to{opacity:0;transform:translateY(calc(var(--dir,1)*-55%))}}
+@keyframes roll-n{from{opacity:0;transform:translateY(calc(var(--dir,1)*55%))}}
+/* the shade guide follows the before / after slider */
+.shade__bar li{translate:0 calc(var(--lift,0)*-13px)}
+.motion .shade__bar li{transition:translate .45s var(--soft)}
+/* ticks draw themselves */
+.motion .vstep .tick svg,.motion .sos__ic svg{stroke-dasharray:11;stroke-dashoffset:11;transition:stroke-dashoffset .55s var(--ease)}
+.motion .vstep.is-on .tick svg,.motion .sos__list.is-in .sos__ic svg{stroke-dashoffset:0;transition-delay:.35s}
+.motion .vstep.is-on li+li .tick svg,.motion .sos__list.is-in li:nth-child(2) .sos__ic svg{transition-delay:.55s}
+.motion .sos__list.is-in li:nth-child(3) .sos__ic svg{transition-delay:.75s}
+/* care strips: chips follow the panel open one by one */
+.motion .strip__chips li{opacity:0;translate:0 14px;transition:opacity .35s,translate .7s var(--soft)}
+.motion .strip.is-open .strip__chips li{opacity:1;translate:0 0;transition-delay:.42s}
+.motion .strip.is-open .strip__chips li:nth-child(2){transition-delay:.5s}.motion .strip.is-open .strip__chips li:nth-child(3){transition-delay:.58s}
+/* badges: light slides over the card as it swings */
+.badge__card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.34) 50%,transparent 60%) calc(var(--a,0)*13%) 0/250% 100% no-repeat}
+[data-theme="dark"] .badge__card::after{opacity:.3}
+/* billing switch: one thumb slides between the two buttons */
+.seg{position:relative}
+.seg button{position:relative;z-index:1}
+.seg.has-thumb::before{content:'';position:absolute;top:4px;bottom:4px;left:var(--x);width:var(--w);border-radius:99px;background:var(--ink)}
+.motion .seg.has-thumb::before{transition:left .55s var(--ease),width .55s var(--ease)}
+.seg.has-thumb button[aria-pressed="true"]{background:none}
+/* answers rise as the panel opens */
+.motion .qa__a{opacity:0;translate:0 16px;transition:opacity .4s,translate .7s var(--ease)}
+.motion .qa.is-open .qa__a{opacity:1;translate:0 0;transition-delay:.12s}
+/* the hero shirt waits in the footer and grins once the page is done */
+.fx-tooth.is-grin .fx-grin{opacity:1}.fx-tooth.is-grin .fx-smile{opacity:0}
+/* booking room photo has spare height to drift in */
+.motion .visitcard>img{top:-8%;height:116%}
+

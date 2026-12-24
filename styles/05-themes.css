@@ -1,0 +1,34 @@
+/* Freshfold Laundry — Five colour themes and motion pre-states */
+/* ---- themes: each one only re-points the tokens above; Mint is the :root default ---- */
+[data-theme="dark"]{--bg:#121213;--paper:#1c1c1e;--ink:#f4f1eb;--teal:#28282b;--on-teal:#f4f1eb;--mint:#3d3a36;--mint-2:#252527;--sky:#2c3138;--butter:#3b3425;--blush:#3e2d29;--coral:#f48d74;--on-ink:#121213;--hi:#f2e4c9;--star:#efcf86;--accent-ink:#f2e4c9;--hl:rgb(255 255 255/.05);--hl-strong:rgb(255 255 255/.07);--sh:rgb(0 0 0/.3);--sh-soft:rgb(0 0 0/.28);color-scheme:dark}
+[data-theme="dark"] .tick{color:var(--hi)}
+[data-theme="dark"] .treat{box-shadow:inset 0 0 0 1px var(--teal-line)}
+[data-theme="dark"] .foot{box-shadow:inset 0 0 0 1px var(--teal-line)}
+[data-theme="ocean"]{--bg:#f2f6fa;--paper:#fff;--ink:#0f1f33;--teal:#163a63;--on-teal:#e9f1fa;--mint:#cfe3f7;--mint-2:#e6f0fb;--sky:#d9ecf2;--butter:#f3e9c9;--blush:#e6e1f4;--coral:#e36f5c;--hi:#a9cdf2;--star:#f3dc9a;--accent-ink:#1d4f86}
+[data-theme="blossom"]{--bg:#faf4f3;--paper:#fff;--ink:#2a1a1f;--teal:#6b2f45;--on-teal:#fbeef1;--mint:#f6d6de;--mint-2:#fbe9ec;--sky:#e4e6f6;--butter:#f7e8c4;--blush:#f3dcd2;--coral:#d9607a;--hi:#f6c3d0;--star:#f6dfa3;--accent-ink:#8a3a58}
+[data-theme="sand"]{--bg:#f6f1ea;--paper:#fffdf9;--ink:#2a2018;--teal:#5a3d2b;--on-teal:#f7efe6;--mint:#ead9c4;--mint-2:#f3e9dc;--sky:#dde6e0;--butter:#f2dfae;--blush:#efd2c2;--coral:#c8643f;--hi:#f0cfa6;--star:#f2d58f;--accent-ink:#8a5532}
+/* one theme button; the icon shows the active theme */
+.theme-btn{position:relative;display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--on-ink);box-shadow:inset 0 1px 0 var(--hl),inset 0 -3px 8px var(--sh);transition:transform .5s var(--ease)}
+.theme-btn svg{display:none;width:24px;height:24px;overflow:visible;animation:tpop .6s var(--soft)}
+.hdr .theme{margin-right:-16px} /* header gap is 24px; keep the toggle 8px from its neighbour */
+@keyframes tpop{from{opacity:0;transform:rotate(-80deg) scale(.4)}}
+:root:not([data-theme]) .ti-linen,[data-theme="linen"] .ti-linen,[data-theme="dark"] .ti-dark,[data-theme="ocean"] .ti-ocean,[data-theme="blossom"] .ti-blossom,[data-theme="sand"] .ti-sand{display:block}
+@media (hover:hover){.theme-btn:hover{transform:rotate(-12deg) scale(1.05)}}
+.theme{position:relative;flex:none}
+.theme-pop{position:absolute;top:calc(100% + 14px);right:-8px;z-index:5;display:grid;gap:2px;min-width:212px;padding:8px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -24px rgb(19 35 33/.45);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .25s,transform .35s var(--ease),visibility 0s .35s}
+.theme.is-open .theme-pop{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s var(--ease)}
+.theme-pop__lab{padding:6px 12px 6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.theme-opt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border-radius:14px;font-size:15px;font-weight:650;text-align:left;transition:background .2s}
+.theme-opt:hover,.theme-opt:focus-visible{background:color-mix(in oklab,var(--ink) 6%,transparent)}
+.theme-opt[aria-checked="true"]{background:color-mix(in oklab,var(--mint) 55%,transparent)}
+.theme-opt__ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--on-ink);box-shadow:inset 0 1px 0 var(--hl),inset 0 -3px 8px var(--sh)}
+.theme-opt__ic svg{display:block;color:var(--on-ink);width:21px;height:21px;overflow:visible}
+.theme-opt__ok{margin-left:auto;width:12px;height:12px;opacity:0}
+.theme-opt[aria-checked="true"] .theme-opt__ok{opacity:1}
+
+/* motion pre-states (only when GSAP will run) */
+.motion [data-reveal="rise"]:not(.is-in)>*{clip-path:inset(100% 0% 0% 0%)}
+.motion [data-reveal]:not([data-reveal="stagger"],[data-reveal="rise"]),.motion [data-reveal="stagger"]>*{opacity:0}
+.motion [data-split]{opacity:0}
+.motion [data-open]{clip-path:inset(100% 0% 0% 0%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

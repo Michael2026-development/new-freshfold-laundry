@@ -1,0 +1,44 @@
+/* Freshfold Laundry — Design tokens, reset, base typography and buttons */
+:root{--bg:#f1f7fb;--paper:#fff;--ink:#10232e;--teal:#11587c;--on-teal:#ebf6fd;--mint:#b8e2f6;--mint-2:#e0f2fb;--sky:#dcdff8;--butter:#f5e6b6;--blush:#f4ddd3;--coral:#e0806a;--on-ink:#fff;--hi:var(--mint);--star:var(--butter);--accent-ink:var(--teal);--photo-ink:#10232e;--veil:color-mix(in oklab,var(--teal) 50%,#000);--hl:rgb(255 255 255/.18);--hl-strong:rgb(255 255 255/.7);--sh:rgb(0 0 0/.35);--sh-soft:color-mix(in srgb,var(--teal) 20%,transparent);--muted:color-mix(in oklab,var(--ink) 58%,var(--bg));--line:color-mix(in oklab,var(--ink) 11%,transparent);--teal-muted:color-mix(in oklab,var(--on-teal) 74%,var(--teal));--teal-line:color-mix(in oklab,var(--on-teal) 16%,transparent);--font:'Manrope',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--pad:clamp(16px,4.4vw,72px);--maxw:1320px;--frame:10px;--r:clamp(18px,2vw,30px);--r-sm:16px;--sec:clamp(72px,8vw,124px);--ease:cubic-bezier(.65,0,.2,1);--soft:cubic-bezier(.2,.75,.15,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,figure,blockquote,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:650;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em}
+main>section{position:relative;overflow-x:clip}
+.wrap{width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ph{background:color-mix(in oklab,var(--ink) 7%,var(--bg))}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.eyebrow::before{content:'';flex:none;width:13px;height:13px;background:var(--coral);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 1c1.2 11.6 7.4 17.8 19 19-11.6 1.2-17.8 7.4-19 19-1.2-11.6-7.4-17.8-19-19C12.6 18.8 18.8 12.6 20 1Z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 1c1.2 11.6 7.4 17.8 19 19-11.6 1.2-17.8 7.4-19 19-1.2-11.6-7.4-17.8-19-19C12.6 18.8 18.8 12.6 20 1Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.motion .eyebrow::before{animation:spark-spin 6s linear infinite}
+@keyframes spark-spin{to{transform:rotate(360deg)}}
+.h2{font-size:clamp(36px,4.6vw,70px)}
+.h2 em{color:var(--accent-ink)}
+.lead{font-size:clamp(15.5px,1.15vw,18px);color:var(--muted);max-width:34em}
+.sec{padding:var(--sec) 0}
+.shead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.shead__main{display:grid;gap:18px;justify-items:start}
+.shead__side{display:grid;gap:20px;justify-items:start}
+@media (max-width:760px){.shead{grid-template-columns:minmax(0,1fr)}}
+/* buttons: soft inner-shadow texture lives on ::after, above the hover fill (::before) */
+/* buttons: base colour and hover fill are one gradient layer, so no dark edge can show through */
+@property --fill{syntax:'<length>';inherits:false;initial-value:-2px}
+.btn{--base:var(--ink);--fillc:var(--mint);position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 7px 0 24px;border-radius:99px;background:radial-gradient(circle at calc(100% - 27px) 50%,var(--fillc) var(--fill),var(--base) calc(var(--fill) + .5px));color:var(--on-ink);font-size:15px;font-weight:650;white-space:nowrap;box-shadow:inset 0 1px 0 var(--hl),inset 0 -3px 8px var(--sh);transition:--fill .65s var(--ease),color .45s var(--ease)}
+.btn__ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--ink);box-shadow:inset 0 1px 0 var(--hl-strong),inset 0 -2px 5px var(--sh-soft);transition:transform .6s var(--ease),background .5s}
+.btn__ic svg{width:15px;height:15px}
+.btn--ghost{--base:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 8px color-mix(in oklab,var(--ink) 6%,transparent)}
+.btn--ghost .btn__ic{background:var(--ink);color:var(--on-ink);box-shadow:inset 0 1px 0 var(--hl),inset 0 -2px 5px var(--sh)}
+.btn--light{--base:var(--paper);color:var(--ink)}
+@media (hover:hover){
+.btn:hover{--fill:320px;color:var(--ink);box-shadow:inset 0 1px 0 var(--hl-strong),inset 0 -3px 8px var(--sh-soft)}
+.btn:hover .btn__ic{transform:rotate(-45deg);background:var(--paper);color:var(--ink);box-shadow:inset 0 1px 0 var(--hl-strong),inset 0 -2px 5px var(--sh-soft)}}
+.tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--accent-ink);flex:none}
+.tick svg{width:11px;height:11px}
+
